@@ -14,4 +14,6 @@ urlpatterns = [
     path("events/<int:pk>/", views.event_detail, name="event_detail"),
     path("events/<int:pk>/register/", views.register_event, name="register_event"),
     path("events/<int:pk>/cancel/", views.cancel_registration, name="cancel_registration"),
+    path("events/<int:pk>/qr/", views.qr_code, name="qr_code"),
+    path("checkin/<uuid:token>/", views.check_in, name="check_in"),
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

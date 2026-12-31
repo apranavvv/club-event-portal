@@ -1,0 +1,12 @@
+<p><a href="{% url 'home' %}">Home</a></p>
+<h1>Check-in: {{ reg.event.title }}</h1>
+<p>Student: {{ reg.student.username }}</p>
+{% if not confirmed %}
+  <p><strong>Not allowed:</strong> registration is {{ reg.get_status_display|lower }}.</p>
+{% elif reg.attended_at %}
+  <p><strong>Checked in</strong> at {{ reg.attended_at|date:"d M, g:i A" }}.</p>
+{% else %}
+  <form method="post">
+    {% csrf_token %}<button type="submit">Mark as attended</button>
+  </form>
+{% endif %}

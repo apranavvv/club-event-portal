@@ -6,6 +6,11 @@
 <p>Seats left: {{ event.seats_left }}</p>
 {% if reg and reg.status != "cancelled" %}
   <p>Your status: {{ reg.get_status_display }}</p>
+  {% if reg.status == "confirmed" %}
+    <p>Show this QR code at the entrance:</p>
+    <img src="{% url 'qr_code' event.pk %}" alt="Entry QR code" width="220">
+    <p><a href="{% url 'check_in' reg.qr_token %}">Check-in link</a> (organisers only)</p>
+  {% endif %}
   <form method="post" action="{% url 'cancel_registration' event.pk %}">
     {% csrf_token %}<button type="submit">Cancel registration</button>
   </form>
