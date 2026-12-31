@@ -1,21 +1,23 @@
-<p>Hello {{ user.username }} ({{ user.get_role_display }})</p>
-<form method="post" action="{% url 'logout' %}">
-  {% csrf_token %}
-  <button type="submit">Log out</button>
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 mb-0">Upcoming events</h1>
+  {% if user.role == "organiser" or user.is_superuser %}
+    <a class="btn btn-primary" href="{% url 'create_event' %}">Create event</a>
+  {% endif %}
+</div>
+<form class="input-group mb-3">
+  <input class="form-control" name="q" value="{{ q }}" placeholder="Search by title">
+  <button class="btn btn-secondary">Search</button>
 </form>
-{% for m in messages %}<p><strong>{{ m }}</strong></p>{% endfor %}
-{% if user.role == "organiser" or user.is_superuser %}
-  <p><a href="{% url 'create_event' %}">Create event</a></p>
-{% endif %}
-<h1>Upcoming events</h1>
-<form>
-  <input name="q" value="{{ q }}" placeholder="Search by title">
-  <button type="submit">Search</button>
-</form>
-<ul>
-  {% for event in events %}
-    <li><a href="{% url 'event_detail' event.pk %}">{{ event.title }}</a>: {{ event.starts_at|date:"d M, g:i A" }}, {{ event.venue }}</li>
-  {% empty %}
-    <li>No events found.</li>
-  {% endfor %}
-</ul>
+{% for event in events %}
+  <a class="card mb-2 text-decoration-none" href="{% url 'event_detail' event.pk %}">
+    <div class="card-body">
+      <h2 class="h5 card-title">{{ event.title }}</h2>
+      <p class="card-text text-muted">{{ event.starts_at|date:"d M, g:i A" }} | {{ event.venue }}</p>
+    </div>
+  </a>
+{% empty %}
+  <p class="text-muted">No events found.</p>
+{% endfor %}
+{% endblock %}

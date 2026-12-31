@@ -1,3 +1,5 @@
+{% extends "base.html" %}
+{% block content %}
 <p><a href="{% url 'home' %}">Home</a></p>
 <h1>Check-in: {{ reg.event.title }}</h1>
 <p>Student: {{ reg.student.username }}</p>
@@ -7,6 +9,7 @@
   <p><strong>Checked in</strong> at {{ reg.attended_at|date:"d M, g:i A" }}.</p>
 {% else %}
   <form method="post">
-    {% csrf_token %}<button type="submit">Mark as attended</button>
+    {% csrf_token %}<button type="submit" class="btn btn-success">Mark as attended</button>
   </form>
 {% endif %}
+{% endblock %}
