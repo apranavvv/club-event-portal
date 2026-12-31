@@ -1,0 +1,16 @@
+<p><a href="{% url 'home' %}">Back</a></p>
+<h1>{{ event.title }}</h1>
+{% if event.poster %}<img src="{{ event.poster.url }}" alt="Poster" style="max-width:100%">{% endif %}
+<p>{{ event.club }} | {{ event.starts_at|date:"d M Y, g:i A" }} | {{ event.venue }}</p>
+<p>{{ event.description|linebreaksbr }}</p>
+<p>Seats left: {{ event.seats_left }}</p>
+{% if reg and reg.status != "cancelled" %}
+  <p>Your status: {{ reg.get_status_display }}</p>
+  <form method="post" action="{% url 'cancel_registration' event.pk %}">
+    {% csrf_token %}<button type="submit">Cancel registration</button>
+  </form>
+{% elif user.role == "student" %}
+  <form method="post" action="{% url 'register_event' event.pk %}">
+    {% csrf_token %}<button type="submit">{% if event.seats_left %}Register{% else %}Join waitlist{% endif %}</button>
+  </form>
+{% endif %}

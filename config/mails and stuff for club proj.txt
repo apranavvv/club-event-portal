@@ -1,0 +1,15 @@
+organizer1
+happy@gmail.com
+mall_123
+
+student1
+std@gmail.com
+pens_123
+
+superuser
+admin
+pop_1234
+
+student2
+hehaw@gmail.com
+peppapig
