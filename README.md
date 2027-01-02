@@ -1,4 +1,5 @@
 # Club Event Portal
+**Live demo:** https://apranavvv.pythonanywhere.com
 
 A Django web app for running college club events, from publishing an event to marking attendance at the door.
 
