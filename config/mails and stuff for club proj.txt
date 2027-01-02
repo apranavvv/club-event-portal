@@ -13,3 +13,16 @@ pop_1234
 student2
 hehaw@gmail.com
 peppapig
+
+pythonanywhere
+user: apranavvv
+email: pranavraman.ananth@gmail.com
+pwd: apranav#2006
+
+
+pythonanywhere
+superuser: admin
+email: (blank)
+pwd: sigmaboi_123
+
+new secret key: 6nwmuSCKLf3dVIfWi7jhdfeHrKhtdJbdnAMKAxQ9PXELwBcRCwue1YbY9t8er90JuOk
